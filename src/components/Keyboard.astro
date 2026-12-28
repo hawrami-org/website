@@ -1,0 +1,90 @@
+---
+import { pages, special } from "../layout-rows";
+import { texts, type Lang } from "../lib/i18n";
+const { lang } = Astro.props as { lang: Lang };
+const t = texts[lang];
+const faces: Record<string, [string, string]> = {
+  back: ["⌫", t.back], enter: ["↵", t.enter], space: [t.space, t.space],
+};
+---
+<div class="typing" data-typing data-copied={t.copied}>
+  <textarea rows="4" lang="hac-Latn" dir="ltr" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" placeholder={t.placeholder} aria-label={t.placeholder}></textarea>
+  <p class="actions">
+    <button class="button" type="button" data-copy>{t.copy}</button>
+    <button type="button" class="quiet" data-clear>{t.clear}</button>
+    <span aria-live="polite" data-status></span>
+  </p>
+  {Object.entries(pages).map(([page, rows]) => (
+    <div class="keys" dir="ltr" data-page={page} hidden={page !== "letters"}>
+      {rows.map((row) => (
+        <div class="keyrow">
+          {row.map((k) => faces[k]
+            ? <button type="button" data-key={k} class={`wide ${k}`} aria-label={faces[k][1]}>{faces[k][0]}</button>
+            : /^(123|abc)$/.test(k)
+              ? <button type="button" data-turn class="wide turn">{k}</button>
+              : <button type="button" data-key={k}>{k}{special[k] && <i aria-hidden="true">{special[k]}</i>}</button>)}
+        </div>
+      ))}
+    </div>
+  ))}
+</div>
+<script>
+  import { press } from "../lib/typing";
+
+  for (const root of document.querySelectorAll<HTMLElement>("[data-typing]")) {
+    const area = root.querySelector("textarea")!;
+    const status = root.querySelector<HTMLElement>("[data-status]")!;
+
+    // On touch screens the page's own keys do the typing, so the phone keyboard stays closed.
+    if (matchMedia("(pointer: coarse)").matches) area.inputMode = "none";
+
+    const insert = (text: string, eat = 0) => {
+      const start = area.selectionStart, end = area.selectionEnd;
+      area.setRangeText(text, start - eat, end, "end");
+      area.scrollTop = area.scrollHeight;
+    };
+    const type = (ch: string) => {
+      const start = area.selectionStart;
+      const joined = start === area.selectionEnd && start > 0 ? press(area.value[start - 1], ch) : null;
+      if (joined === null) insert(ch); else insert(joined, 1);
+    };
+
+    // Physical keyboards follow the same rule.
+    area.addEventListener("beforeinput", (e) => {
+      if (e.inputType !== "insertText" || e.isComposing || e.data?.length !== 1 || !e.cancelable) return;
+      e.preventDefault();
+      type(e.data);
+    });
+
+    root.querySelectorAll<HTMLButtonElement>("[data-key]").forEach((b) => {
+      b.addEventListener("pointerdown", (e) => e.preventDefault());
+      b.addEventListener("click", () => {
+        const k = b.dataset.key!;
+        status.textContent = "";
+        if (k === "back") {
+          const s = area.selectionStart;
+          insert("", s === area.selectionEnd && s > 0 ? 1 : 0);
+        } else if (k === "space") insert(" ");
+        else if (k === "enter") insert("\n");
+        else type(k);
+      });
+    });
+
+    const pages = root.querySelectorAll<HTMLElement>("[data-page]");
+    root.querySelectorAll<HTMLButtonElement>("[data-turn]").forEach((b) => {
+      b.addEventListener("pointerdown", (e) => e.preventDefault());
+      b.addEventListener("click", () => {
+        pages.forEach((p) => { p.hidden = !p.hidden; });
+        area.focus({ preventScroll: true });
+      });
+    });
+
+    root.querySelector("[data-clear]")!.addEventListener("click", () => { area.value = ""; status.textContent = ""; area.focus(); });
+    root.querySelector("[data-copy]")!.addEventListener("click", async () => {
+      if (!area.value) return area.focus();
+      try { await navigator.clipboard.writeText(area.value); }
+      catch { area.select(); document.execCommand("copy"); }
+      status.textContent = root.dataset.copied!;
+    });
+  }
+</script>

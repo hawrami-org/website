@@ -1,0 +1,11 @@
+---
+import Base from "../../layouts/Base.astro";
+import Voice from "../../components/Voice.astro";
+import { texts, langPaths, type Lang } from "../../lib/i18n";
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+---
+<Base lang={lang} title={`${texts[lang].homeTitle} · hawrami.org`} home>
+  <Voice lang={lang} />
+</Base>

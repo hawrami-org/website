@@ -1,0 +1,57 @@
+---
+import "@fontsource/andika/400.css";
+import "@fontsource/andika/700.css";
+import "@fontsource/scheherazade-new/arabic-400.css";
+import "@fontsource-variable/vazirmatn";
+import "../styles/font.css";
+import "../styles/global.css";
+import { texts, languages, langs, href, defaultLang, type Lang } from "../lib/i18n";
+
+interface Props { lang: Lang; title: string; page?: string; index?: boolean; home?: boolean }
+const { lang, title, page = "", index = true, home = false } = Astro.props;
+const t = texts[lang];
+const url = (p: string) => new URL(p, Astro.site);
+---
+<!doctype html>
+<html lang={languages[lang].tag} dir={languages[lang].dir}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={t.description} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#4fb9f2" />
+    <meta name="color-scheme" content="light" />
+    {index ? (
+      <>
+        <link rel="canonical" href={url(href(lang, page))} />
+        {langs.map((l) => <link rel="alternate" hreflang={languages[l].tag} href={url(href(l, page))} />)}
+        <link rel="alternate" hreflang="x-default" href={url(href(defaultLang, page))} />
+        <link rel="sitemap" href="/sitemap-index.xml" />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={t.description} />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content={url(href(lang, page))} />
+      </>
+    ) : <meta name="robots" content="noindex" />}
+  </head>
+  <body class:list={{ home }}>
+    <div class="head">
+    <nav class="langs wrap" aria-label={t.language}>
+      {langs.map((l) => (
+        <a href={href(l, page)} lang={languages[l].tag} dir={languages[l].dir} aria-current={l === lang ? "true" : undefined}>{languages[l].name}</a>
+      ))}
+    </nav>
+    <header class="top wrap">
+      <a class="brand" href={href(lang)} lang="hac-Latn" dir="ltr">hewrami</a>
+      <nav aria-label={t.siteName}>
+        <a href={href(lang, "alphabet")} aria-current={page === "alphabet" ? "page" : undefined}>{t.navAlphabet}</a>
+        <a href={href(lang, "keyboard")} aria-current={page === "keyboard" ? "page" : undefined}>{t.navKeyboard}</a>
+        <a href={href(lang, "download")} aria-current={page === "download" ? "page" : undefined}>{t.navDownload}</a>
+      </nav>
+    </header>
+    {!home && <div class="strip" aria-hidden="true"><svg viewBox="0 0 1200 40" preserveAspectRatio="none"><path d="M0 40V22C150 4 260 34 430 24S720 2 860 14s230 18 340 2V40Z" /></svg></div>}
+    </div>
+    <main><slot /></main>
+  </body>
+</html>

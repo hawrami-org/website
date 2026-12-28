@@ -1,0 +1,10 @@
+---
+import Base from "../layouts/Base.astro";
+import { texts, langs, languages, href } from "../lib/i18n";
+---
+<Base lang="hac" title="404 · hawrami.org" index={false}>
+  <section class="wrap narrow">
+    <h1>404</h1>
+    {langs.map((l) => <p lang={languages[l].tag} dir={languages[l].dir}>{texts[l].notFound} <a href={href(l)}>{texts[l].navHome}</a></p>)}
+  </section>
+</Base>

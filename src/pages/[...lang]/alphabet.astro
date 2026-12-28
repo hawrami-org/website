@@ -1,0 +1,118 @@
+---
+import Base from "../../layouts/Base.astro";
+import LetterCard from "../../components/LetterCard.astro";
+import { texts, langPaths, type Lang } from "../../lib/i18n";
+import { alphabet, slug } from "../../alphabet";
+import { special } from "../../layout-rows";
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const t = texts[lang];
+const find = (c: string) => alphabet.find((l) => l.letter === c)!;
+const pairs = Object.entries(special).map(([a, b]) => [find(a), find(b)]);
+const marks = [
+  ["ǎǧňřšž", t.markHat],
+  ["êîû", t.markLong],
+  ["łđħ", t.markStroke],
+];
+const gloss = (c: string) => (lang === "hac" ? "" : find(c).gloss[lang]);
+const places = [t.atStart, t.inMiddle, t.atEnd];
+const trio = [
+  { word: "", script: "", say: "i", length: "long", note: t.longI, examples: [["ine", t.this], ["žir", gloss("ž")], ["ženi", t.woman]] },
+  { word: "", script: "", say: "y", length: "cut", note: t.glideY, examples: [["yane", gloss("y")], ["niyan", t.isNot], ["cay", t.tea]] },
+  { word: "dł = dîł", script: "دڵ", say: "î", length: "tiny", note: t.shortI, examples: [] },
+];
+const stops = [["awi", "اوی", gloss("a")], ["eđa", "ەڎا", gloss("đ")], ["ine", "ینە", lang === "hac" ? "" : t.this]];
+---
+<Base lang={lang} page="alphabet" title={`${t.alphabetTitle} · hawrami.org`}>
+  <section class="wrap">
+    <h1>{t.alphabetTitle}</h1>
+    {t.alphabetLead && <p class="lead">{t.alphabetLead}</p>}
+    <p class="sheets">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V3.500h10V9M7 17.500H4.500a1 1 0 0 1-1-1V10a1 1 0 0 1 1-1h15a1 1 0 0 1 1 1v6.500a1 1 0 0 1-1 1H17M7 14h10v6.500H7z" /></svg>
+      <span>{t.printTitle}</span>
+      {["A4", "A5", "B4"].map((size) => <a href={`/downloads/print/hewrami-alphabet-${lang}-${size.toLowerCase()}.pdf`} download dir="ltr">{size}</a>)}
+    </p>
+    <div class="cards">{alphabet.map((l) => <LetterCard lang={lang} item={l} id={slug(l.letter)} />)}</div>
+  </section>
+
+  <section class="wrap">
+    <h2>{t.pairsTitle}</h2>
+    {t.pairsLead && <p class="lead">{t.pairsLead}</p>}
+    <ul class="pairs" dir="ltr">
+      {pairs.map(([a, b]) => (
+        <li lang="hac-Latn">
+          <a href={`#${slug(a.letter)}`}><span class="cap">{a.letter}</span><span class="ex">{a.word}</span></a>
+          <span class="press">{a.letter} {a.letter} →</span>
+          <a href={`#${slug(b.letter)}`}><span class="cap twin">{b.letter}</span><span class="ex">{b.word}</span></a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="wrap">
+    <h2>{t.marksTitle}</h2>
+    {t.marksLead && <p class="lead">{t.marksLead}</p>}
+    <div class="marks">
+      {marks.map(([letters, note]) => (
+        <div>
+          <p class="set" lang="hac-Latn" dir="ltr">{[...letters].map((c) => <a href={`#${slug(c)}`}>{c}</a>)}</p>
+          {note && <p>{note}</p>}
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="wrap">
+    <h2 dir={lang === "hac" ? "ltr" : undefined}>{t.threeTitle}</h2>
+    {t.threeLead && <p class="lead">{t.threeLead}</p>}
+    <div class="trio">
+      {trio.map((l) => (
+        <div>
+          <div class="sound" dir="ltr"><bdi class="say" lang="hac-Latn">{l.say}</bdi><span class={`bar ${l.length}`} aria-hidden="true"></span></div>
+          {l.word && <span class="word"><bdi lang="hac-Latn">{l.word}</bdi><bdi class="script" lang="hac-Arab">{l.script}</bdi></span>}
+          {l.note && <p>{l.note}</p>}
+          {l.examples.length > 0 && (
+            <dl class="places">
+              {l.examples.map(([word, meaning], n) => {
+                const at = word.indexOf(l.say);
+                return (
+                  <div>
+                    {places[n] && <dt>{places[n]}</dt>}
+                    <dd><bdi lang="hac-Latn">{word.slice(0, at)}<mark>{l.say}</mark>{word.slice(at + 1)}</bdi>{meaning && <span>{meaning}</span>}</dd>
+                  </div>
+                );
+              })}
+            </dl>
+          )}
+        </div>
+      ))}
+    </div>
+  </section>
+  <section class="wrap">
+    <h2>{t.stopTitle}</h2>
+    {t.stopLead && <p class="lead">{t.stopLead}</p>}
+    <div class="trio stop">
+      {stops.map(([word, rest, note]) => (
+        <div>
+          <p class="swap" dir="ltr"><bdi class="script" lang="hac-Arab"><span>ئ</span>{rest}</bdi><span aria-hidden="true">→</span><bdi class="say" lang="hac-Latn">{word}</bdi></p>
+          {note && <p>{note}</p>}
+        </div>
+      ))}
+    </div>
+    {t.stopNote && <p class="lead after">{t.stopNote}</p>}
+  </section>
+  <section class="wrap">
+    <h2>{t.heavyTitle}</h2>
+    {t.heavyLead && <p class="lead">{t.heavyLead}</p>}
+    <div class="trio heavy">
+      {[["eňe", "ئەننە", t.thisMuch], ["aňe", "ئاننە", t.thatMuch], ["keňe", "کەننە", t.mine]].map(([word, script, note]) => (
+        <div>
+          <bdi class="say" lang="hac-Latn">{word}</bdi>
+          <span class="word"><bdi class="script" lang="hac-Arab">{script}</bdi></span>
+          {note && <p>{note}</p>}
+        </div>
+      ))}
+    </div>
+  </section>
+</Base>

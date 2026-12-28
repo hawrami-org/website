@@ -1,0 +1,93 @@
+---
+import { statSync } from "node:fs";
+import Base from "../../layouts/Base.astro";
+import DeviceIcon from "../../components/DeviceIcon.astro";
+import { texts, langPaths, href, type Lang } from "../../lib/i18n";
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const t = texts[lang];
+const devices = [
+  ["android", "Android", "https://play.google.com/store/apps/details?id=com.tavultesoft.kmapro"],
+  ["iphone", "iPhone, iPad", "https://keyman.com/iphone-and-ipad/"],
+  ["windows", "Windows", "https://keyman.com/windows/"],
+  ["mac", "Mac", "https://keyman.com/mac/"],
+] as const;
+const size = (file: string) => `${Math.max(1, Math.round(statSync(`public/downloads/${file}`).size / 1024))} KB`;
+const papers = [["A4", "210 × 297"], ["A5", "148 × 210"], ["B4", "250 × 353"]] as const;
+// Free fonts that hold all 38 letters.
+const fonts = ["Inter", "Montserrat", "Lexend", "Noto Sans", "Andika", "Noto Serif", "EB Garamond", "Literata"];
+---
+<Base lang={lang} page="download" title={`${t.downloadTitle} · hawrami.org`}>
+  <section class="wrap narrow">
+    <h1>{t.downloadTitle}</h1>
+    {t.downloadLead && <p class="lead">{t.downloadLead}</p>}
+  </section>
+
+  <section class="wrap narrow" id="keyboard">
+    <h2>{t.keyboardTitle}</h2>
+    <p>{t.installLead}</p>
+    <div class="pick" data-pick>
+      {devices.map(([key, name]) => (
+        <a href={`#${key}`} data-for={key}><DeviceIcon name={key} /><span dir="ltr">{name}</span></a>
+      ))}
+    </div>
+    {devices.map(([key, name, url]) => (
+      <div class="panel" id={key} data-panel={key}>
+        <h3 dir="ltr">{name}</h3>
+        <ol class="steps">
+          {t[key].map((step, n) => (
+            <li>
+              {step}
+              {n === 0 && <a class="button second" href={url} dir="ltr">Keyman ↗</a>}
+              {n === 1 && <a class="button" href="/downloads/hewrami_latin.kmp" download>{t.download} <small dir="ltr">{size("hewrami_latin.kmp")}</small></a>}
+            </li>
+          ))}
+        </ol>
+      </div>
+    ))}
+  </section>
+
+  <section class="wrap narrow" id="print">
+    <h2>{t.printTitle}</h2>
+    {t.printLead && <p>{t.printLead}</p>}
+    <div class="print">
+      <a href={`/downloads/print/hewrami-alphabet-${lang}-a4.pdf`} tabindex="-1" aria-hidden="true"><img src={`/downloads/print/${lang}.jpg`} alt="" width="794" height="1123" loading="lazy" /></a>
+      <div>
+        <ul>
+          {papers.map(([name, mm]) => (
+            <li><a class="button" href={`/downloads/print/hewrami-alphabet-${lang}-${name.toLowerCase()}.pdf`} download dir="ltr"><b>{name}</b> <small>{mm} mm, PDF</small></a></li>
+          ))}
+        </ul>
+        {t.printHow && <p class="how">{t.printHow}</p>}
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap narrow" id="fonts">
+    <h2>{t.fontTitle}</h2>
+    {t.fontLead && <p>{t.fontLead}</p>}
+    <p class="specimen" lang="hac-Latn" dir="ltr" aria-hidden="true"><span>ǎ</span><span>ǧ</span><span>ħ</span><span>đ</span><span>ň</span><span>ř</span></p>
+    <p class="actions"><a class="button" href="/downloads/HewramiPoppins.zip" download><bdi>{t.fontButton}</bdi> <small dir="ltr">{size("HewramiPoppins.zip")}</small></a></p>
+    {t.fontHow && <p class="how">{t.fontHow}</p>}
+    {t.otherFonts && <h3>{t.otherFonts}</h3>}
+    <ul class="fontlist" dir="ltr">
+      {fonts.map((f) => <li><a href={`https://fonts.google.com/specimen/${f.replaceAll(" ", "+")}`}>{f}</a></li>)}
+    </ul>
+  </section>
+</Base>
+<script>
+  // Show the steps for one device at a time, starting with the visitor's own.
+  const root = document.querySelector<HTMLElement>("[data-pick]")!;
+  const tabs = [...root.querySelectorAll<HTMLAnchorElement>("[data-for]")];
+  const panels = [...document.querySelectorAll<HTMLElement>("[data-panel]")];
+  const show = (key: string) => {
+    tabs.forEach((a) => a.dataset.for === key ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"));
+    panels.forEach((p) => { p.hidden = p.dataset.panel !== key; });
+  };
+  const ua = navigator.userAgent, touchMac = /Macintosh/.test(ua) && navigator.maxTouchPoints > 1;
+  const mine = /Android/.test(ua) ? "android" : /iPhone|iPad/.test(ua) || touchMac ? "iphone" : /Macintosh/.test(ua) ? "mac" : "windows";
+  const asked = location.hash.slice(1);
+  show(tabs.some((a) => a.dataset.for === asked) ? asked : mine);
+  tabs.forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); show(a.dataset.for!); }));
+</script>

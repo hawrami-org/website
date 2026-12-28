@@ -1,0 +1,31 @@
+---
+import Base from "../../layouts/Base.astro";
+import Keyboard from "../../components/Keyboard.astro";
+import QuickSpelling from "../../components/QuickSpelling.astro";
+import { texts, langPaths, href, type Lang } from "../../lib/i18n";
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const t = texts[lang];
+---
+<Base lang={lang} page="keyboard" title={`${t.keyboardTitle} · hawrami.org`}>
+  <section class="wrap narrow">
+    <h1>{t.keyboardTitle}</h1>
+    {t.keyboardLead && <p class="lead">{t.keyboardLead}</p>}
+    <dl class="rule">
+      <div><dt>{t.twice}</dt><dd dir="ltr">ss → <b>š</b></dd></div>
+      <div><dt>{t.thrice}</dt><dd dir="ltr">sss → <b>ss</b></dd></div>
+    </dl>
+    <Keyboard lang={lang} />
+  </section>
+  <section class="wrap narrow" id="quick">
+    <h2 dir={lang === "hac" ? "ltr" : undefined}>{t.quickTitle}</h2>
+    {t.quickLead && <p>{t.quickLead}</p>}
+    <QuickSpelling lang={lang} />
+  </section>
+  <section class="wrap narrow" id="install">
+    <h2>{t.everywhereTitle}</h2>
+    {t.everywhereLead && <p>{t.everywhereLead}</p>}
+    <p><a class="button" href={href(lang, "download")}>{t.downloadTitle}</a></p>
+  </section>
+</Base>

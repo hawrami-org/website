@@ -1,0 +1,31 @@
+---
+import { texts, type Lang } from "../lib/i18n";
+const { lang } = Astro.props as { lang: Lang };
+const t = texts[lang];
+---
+<div class="quick" data-quick data-copied={t.copied}>
+  <label for="quick-in">{t.quickIn}</label>
+  <textarea id="quick-in" rows="3" dir="ltr" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" placeholder="knacee"></textarea>
+  <label for="quick-out">{t.quickOut}</label>
+  <textarea id="quick-out" rows="3" dir="ltr" lang="hac-Latn" readonly placeholder="knacê"></textarea>
+  <p class="actions">
+    <button class="button" type="button">{t.copy}</button>
+    <span aria-live="polite"></span>
+  </p>
+</div>
+<script>
+  import { expand } from "../lib/typing";
+  const root = document.querySelector<HTMLElement>("[data-quick]")!;
+  const from = root.querySelector<HTMLTextAreaElement>("#quick-in")!;
+  const to = root.querySelector<HTMLTextAreaElement>("#quick-out")!;
+  const status = root.querySelector("span")!;
+  const update = () => { to.value = expand(from.value); status.textContent = ""; };
+  from.addEventListener("input", update);
+  update();
+  root.querySelector("button")!.addEventListener("click", async () => {
+    if (!to.value) return from.focus();
+    try { await navigator.clipboard.writeText(to.value); }
+    catch { to.select(); document.execCommand("copy"); }
+    status.textContent = root.dataset.copied!;
+  });
+</script>

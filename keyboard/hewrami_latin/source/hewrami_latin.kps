@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Package>
+  <System>
+    <KeymanDeveloperVersion>18.0.255.0</KeymanDeveloperVersion>
+    <FileVersion>7.0</FileVersion>
+  </System>
+  <Options>
+    <ReadMeFile>readme.htm</ReadMeFile>
+    <LicenseFile>..\LICENSE.md</LicenseFile>
+    <WelcomeFile>welcome.htm</WelcomeFile>
+    <FollowKeyboardVersion/>
+  </Options>
+  <Info>
+    <Name URL="">Hewrami Latin</Name>
+    <Copyright URL="">© 2026</Copyright>
+    <Author URL="">Hewrami Latin project</Author>
+    <Description URL="">Hewrami Latin</Description>
+  </Info>
+  <Files>
+    <File>
+      <Name>..\build\hewrami_latin.kmx</Name>
+    </File>
+    <File>
+      <Name>..\build\hewrami_latin.js</Name>
+    </File>
+    <File>
+      <Name>..\build\hewrami_latin.kvk</Name>
+    </File>
+    <File>
+      <Name>welcome.htm</Name>
+    </File>
+    <File>
+      <Name>readme.htm</Name>
+    </File>
+    <File>
+      <Name>..\LICENSE.md</Name>
+    </File>
+  </Files>
+  <Keyboards>
+    <Keyboard>
+      <ID>hewrami_latin</ID>
+      <Languages>
+        <Language ID="hac-Latn">Hawrami (Latin)</Language>
+      </Languages>
+    </Keyboard>
+  </Keyboards>
+</Package>

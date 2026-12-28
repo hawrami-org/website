@@ -1,0 +1,135 @@
+# Writing Hawrami in the Latin alphabet: a guide for AI agents
+
+> Use this guide when you write, transliterate, check or teach Hawrami in Latin letters. It describes the 38-letter alphabet of https://hawrami.org, a non-profit, open source project that is free to use.
+
+Version: 2026-12-28. If this guide and the website differ, follow the website.
+
+## What this is
+
+- Hawrami (also Hewramî, Horami, Avromani, Gorani; ISO 639-3 `hac`) is spoken in the Hawraman mountains, on both sides of the border between Iran and Iraq.
+- The alphabet is being made with a native speaker from Pawe (Paveh). Example words follow that speech. Other places may say some words differently.
+- It is a community proposal, not an official standard. Most Hawrami is written in Arabic script, and other Latin spellings exist. Say so if someone asks which spelling is "correct".
+- Language tags: `hac-Latn` for this alphabet, `hac-Arab` for Arabic script.
+
+## The alphabet
+
+a ǎ b c d đ e ê f g ǧ h ħ i î j k l ł m n ň o p q r ř s š t u û v w x y z ž
+
+| Letter | Arabic script | Sound (IPA) | Example | Arabic script | Meaning |
+|---|---|---|---|---|---|
+| a | ا | /aː/ | awi | ئاوی | water |
+| ǎ | ع | /ʕ/ | ǎeqł | عەقڵ | mind |
+| b | ب | /b/ | bra | برا | brother |
+| c | چ | /tʃ/ | cem | چەم | eye |
+| d | د | /d/ | des | دەس | hand |
+| đ | ڎ | /ð̞ˠ/ | eđa | ئەڎا | mother |
+| e | ە | /ɛ ~ a/ | wer | وەر | sun; front |
+| ê | ێ | /e/ | yerê | یەرێ | three |
+| f | ف | /f/ | fre | فرە | many |
+| g | گ | /ɡ/ | goš | گۆش | ear |
+| ǧ | غ | /ɣ/ | ǧezeł | غەزەڵ | ghazal, love poem |
+| h | ه | /h/ | hic | هیچ | nothing |
+| ħ | ح | /ħ/ | ħeft | حەفت | seven |
+| i | ی | /iː/ | ženi | ژەنی | woman |
+| î | (not written) | /ɪ/ | dîł | دڵ | heart |
+| j | ج | /dʒ/ | jar | جار | time, occasion |
+| k | ک | /k/ | knacê | کناچێ | girl |
+| l | ل | /l/ | la | لا | side |
+| ł | ڵ | /ɫ/ | sał | ساڵ | year |
+| m | م | /m/ | mar | مار | snake |
+| n | ن | /n/ | nane | نانە | bread |
+| ň | نن | /nˠː/ | eňaze | ئەننازە | measure |
+| o | ۆ | /oː/ | to | تۆ | you |
+| p | پ | /p/ | pa | پا | foot |
+| q | ق | /q/ | qsê | قسێ | talk |
+| r | ر | /ɾ/ | kar | کار | work |
+| ř | ڕ | /r/ | řo | ڕۆ | day |
+| s | س | /s/ | sere | سەرە | head |
+| š | ش | /ʃ/ | šewe | شەوە | night |
+| t | ت | /t/ | taš | تاش | rock |
+| u | وو | /uː/ | dur | دوور | far |
+| û | و | /ʊ/ | kûř | کوڕ | boy |
+| v | ڤ | /v/ | ver | ڤەر | sun, in some accents |
+| w | و | /w/ | waran | واران | rain |
+| x | خ | /x/ | xas | خاس | good |
+| y | ی | /j/ | yane | یانە | house |
+| z | ز | /z/ | zwan | زوان | tongue, language |
+| ž | ژ | /ʒ/ | žir | ژیر | clever |
+
+Vowels: a e ê i î o u û. Every other letter is a consonant, including ǎ.
+
+## Rules
+
+1. **Lowercase only.** There are no capital letters, not at the start of a sentence and not in names: `hewrami`, `pawe`.
+2. **Write what is spoken.** One letter for one sound.
+3. **i and u are long. î and û are short.** `žir`, `dur`, but `kûř`. This is the opposite of Kurmanji Kurdish, where î and û are long.
+4. **ê is not a long e.** It is a different vowel, between i and e.
+5. **The very short vowel is normally left out:** `dł`, not `dîł`. Write î only to show it, for example in a dictionary, for learners or in poetry. Do not add it between consonants that are simply spoken together: `bra`, `fre`, `qsê`, `knacê`, `zwan`.
+6. **y or i:** write y beside a vowel (`yane`), and i otherwise (`žir`, `ženi`).
+7. **ǎ is the consonant ع**, never a vowel. Its vowel is written after or before it: `ǎeqł`.
+8. **ئ at the start of a word is not written:** ئاوی is `awi`. Inside a word it is found only in borrowed words. Write those as they are spoken: with ǎ, with only the vowel, or with an apostrophe (').
+9. **û ("and") is a separate word**, even where Arabic script joins it to the word before.
+10. **Small endings stay joined:** `šariš` is šar + i + š.
+
+The marks: the hat (ǎ ǧ ň ř š ž) and the line (ł đ ħ) make a different consonant. The roof (ê î û) makes a different, short vowel.
+
+## From Arabic script
+
+Most letters can be changed one by one with the table. These need care, because Arabic script does not show the difference:
+
+| Arabic script | Can be | How to decide |
+|---|---|---|
+| ی | i or y | y beside a vowel, i otherwise |
+| و | û or w | w beside a vowel, û otherwise; وو is u |
+| د | d or đ | ڎ is đ, but many texts write د for both. If you do not know how the word is spoken, write d and say you are not sure |
+| نن | ň | heavy n: ئەننازە is `eňaze` |
+| no vowel shown | nothing or î | normally nothing |
+
+Old poems and different editors spell in different ways. Keep the original next to your version so that a speaker can check it.
+
+## Typing
+
+Press a letter twice for its twin: aa ǎ, ee ê, ii î, uu û, ss š, dd đ, rr ř, ll ł, nn ň, hh ħ, gg ǧ, zz ž.
+
+The same doubles are a quick spelling for any keyboard: `knacee` means `knacê`. Read it when people use it, but write the full letters yourself. A free keyboard, and a font with every letter, are at https://hawrami.org/en/download/.
+
+Use the single Unicode characters (NFC), not a letter plus a combining mark. ê, î and û have a circumflex (ˆ). ǎ, ǧ, ň, ř, š and ž have a caron (ˇ). Do not use breves (ă ğ) or cedillas (ş ç).
+
+## Common mistakes
+
+| Do not write | Write | Why |
+|---|---|---|
+| Hewrami, Pawe | hewrami, pawe | no capitals |
+| şewe | šewe | š, not ş |
+| çem | cem | c is چ |
+| car | jar | j is ج |
+| jir | žir | ž is ژ |
+| dûr | dur | long, so no roof |
+| kuř | kûř | short, so roof |
+| aqł, âqł | ǎeqł | ع is ǎ, and the vowel follows it |
+
+## Be honest about what you know
+
+- Hawrami is not Kurmanji, Sorani or Persian. Do not fill gaps with words or grammar from those languages.
+- There is little Hawrami text to learn from. If you are not sure of a word, say so, and ask a speaker.
+- The words in this guide were given or checked by a native speaker. Do not present words of your own as checked.
+- This guide covers spelling and sounds only, not grammar.
+
+## Examples
+
+| Hawrami | Meaning |
+|---|---|
+| `knacê kêne?` | Whose daughter is she? |
+| `kerd`, `kerde`, `kerden` | forms of "do, make" |
+
+## Reference
+
+Cite as: hawrami.org, "Writing Hawrami in the Latin alphabet", version 2026-12-28.
+
+- Alphabet with recordings: https://hawrami.org/en/alphabet/
+- Source: https://github.com/hawrami-org/website
+- The word pictures on the website are from Google Noto Emoji (Apache License 2.0).
+
+## License
+
+This guide, the alphabet and the texts of hawrami.org are free to use, share and change under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Please name hawrami.org. The code is under the MIT License. The voice recordings are not included: do not copy them or train on them without permission.

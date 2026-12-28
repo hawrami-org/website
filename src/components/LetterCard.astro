@@ -1,0 +1,35 @@
+---
+import { existsSync } from "node:fs";
+import { phonetics, slug, vowels, type Letter } from "../alphabet";
+import { texts, type Lang } from "../lib/i18n";
+
+interface Props { lang: Lang; item: Letter; id?: string }
+const { lang, item: l, id } = Astro.props;
+const t = texts[lang];
+const file = slug(l.word);
+const voiced = existsSync(`public/audio/${file}.mp3`);
+const at = l.word.indexOf(l.letter);
+const sound = phonetics(l.word);
+---
+<article class:list={["card", { vowel: vowels.has(l.letter) }]} id={id}>
+  <div class="face" dir="ltr">
+    <span class="big" lang="hac-Latn">{l.letter}</span>
+    <img src={`/images/words/${file}.svg`} alt="" width="76" height="76" loading="lazy" />
+  </div>
+  <div class="body">
+    <p class="word"><bdi lang="hac-Latn">{l.word.slice(0, at)}<mark>{l.letter}</mark>{l.word.slice(at + l.letter.length)}</bdi><bdi class="script" lang="hac-Arab">{l.script}</bdi></p>
+    <p class="ipa" dir="ltr">{sound.slice(0, at).join("")}<mark>{sound[at]}</mark>{sound.slice(at + 1).join("")}</p>
+    {lang !== "hac" && <p class="gloss">{l.gloss[lang]}</p>}
+    {!l.arabic && <p class="note">{t.leftOut}</p>}
+    <p class="facts">
+      <span class="ipa" dir="ltr">{l.ipa}</span>
+      {l.arabic && <span lang="hac-Arab" dir="rtl">{l.arabic}</span>}
+      {voiced && <button class="play" type="button" data-play={`/audio/${file}.mp3`} aria-label={`${t.listen}: ${l.word}`}>▶</button>}
+    </p>
+  </div>
+</article>
+<script>
+  let playing: HTMLAudioElement | undefined;
+  document.querySelectorAll<HTMLButtonElement>("[data-play]").forEach((b) =>
+    b.addEventListener("click", () => { playing?.pause(); playing = new Audio(b.dataset.play); playing.play().catch(() => {}); }));
+</script>
